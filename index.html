@@ -137,6 +137,9 @@ input:focus { border-color: var(--coral); }
 .done .ring { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; display: grid; place-items: center; background: var(--coral); color: var(--midnight); animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 .done h3 { margin: 0; font-weight: 300; font-size: 28px; letter-spacing: -.03em; }
+.voltar { margin-top: 20px; display: grid; gap: 10px; }
+.voltar .btn { width: 100%; }
+.link-topo { margin-top: 4px; font-size: 14px; color: var(--fg2); text-decoration: none; }
 .done p { margin-top: 8px; font-size: 15px; color: var(--fg2); line-height: 1.5; }
 
 footer { padding: 48px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 36px); text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); line-height: 1.9; }
@@ -328,7 +331,13 @@ function aoEnviar(e) {
   const form = $('#caixa').innerHTML
   if (document.activeElement) document.activeElement.blur()
   $('#caixa').innerHTML = `<div class="done"><div class="ring"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
-    <h3>Presença confirmada</h3><p>Até sábado, ${nome.split(' ')[0].replace(/[<>&"]/g, '')}! Se for fazer a bioimpedância, chegue às 8h e confira o preparo acima.</p></div>`
+    <h3>Presença confirmada</h3><p>Até sábado, ${nome.split(' ')[0].replace(/[<>&"]/g, '')}! Se for fazer a bioimpedância, chegue às 8h.</p>
+    <div class="voltar">
+      <a href="#programacao" class="btn btn--warm">Ver programação</a>
+      <a href="#bioimpedancia" class="btn btn--ghost">Preparo da bioimpedância</a>
+      <a href="#topo" class="link-topo">Voltar ao início ↑</a>
+    </div></div>`
+  ligarAncoras($('#caixa'))
   enviar(nome, curso).catch(() => enviar(nome, curso)).catch(() => {
     /* sem internet: volta o formulário preenchido para tentar de novo */
     $('#caixa').innerHTML = form
@@ -341,15 +350,20 @@ function ligarForm() { $('#form').addEventListener('submit', aoEnviar) }
 ligarForm()
 
 /* botões da tela inicial: vão direto para a seção (sem rolagem lenta) */
-document.querySelectorAll('a[href^="#"]').forEach((a) => {
-  const alvo = document.querySelector(a.getAttribute('href'))
-  if (!alvo) return
-  a.addEventListener('click', (e) => {
-    e.preventDefault()
-    alvo.querySelectorAll('.rise').forEach((el) => el.classList.add('on'))
-    window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 8, behavior: 'instant' })
+function ligarAncoras(raiz) {
+  raiz.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute('href')
+    a.addEventListener('click', (e) => {
+      e.preventDefault()
+      if (id === '#topo') { window.scrollTo({ top: 0, behavior: 'instant' }); return }
+      const alvo = document.querySelector(id)
+      if (!alvo) return
+      alvo.querySelectorAll('.rise').forEach((el) => el.classList.add('on'))
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 8, behavior: 'instant' })
+    })
   })
-})
+}
+ligarAncoras(document)
 
 /* entrada suave ao rolar */
 let io
