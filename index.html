@@ -18,7 +18,7 @@
   --pad: clamp(20px, 6vw, 28px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body { margin: 0; background: #0b1830; color: var(--fg); font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 .page { max-width: 480px; margin: 0 auto; background: var(--midnight); min-height: 100vh; overflow: hidden; position: relative; }
 @media (min-width: 560px) { body { padding: 32px 0; } .page { border-radius: 28px; box-shadow: 0 40px 120px -30px rgba(0,0,0,.7); } }
@@ -314,23 +314,41 @@ $('#agenda').addEventListener('click', (e) => {
   a.download = 'cafe-cientifico.ics'; a.click()
 })
 
-/* confirmação de presença */
-$('#form').addEventListener('submit', async (e) => {
+/* confirmação de presença: mostra a confirmação na hora e envia em segundo plano */
+function enviar(nome, curso) {
+  const dados = new URLSearchParams({ [FORM.NOME]: nome, [FORM.CURSO]: curso })
+  return fetch(FORM.ACAO, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true })
+}
+function aoEnviar(e) {
   e.preventDefault()
   const nome = $('#nome').value.trim(), curso = $('#curso').value.trim()
   if (!nome) { $('#msg').textContent = 'Escreva seu nome, por favor.'; $('#nome').focus(); return }
   if (!curso) { $('#msg').textContent = 'Conte qual é o seu curso.'; $('#curso').focus(); return }
   if (!FORM.ACAO) { $('#msg').textContent = 'A confirmação abre em breve. Volte mais tarde!'; return }
-  $('#enviar').disabled = true; $('#enviar').textContent = 'Enviando…'
-  try {
-    const dados = new URLSearchParams({ [FORM.NOME]: nome, [FORM.CURSO]: curso })
-    await fetch(FORM.ACAO, { method: 'POST', mode: 'no-cors', body: dados })
-    $('#caixa').innerHTML = `<div class="done"><div class="ring"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
-      <h3>Presença confirmada</h3><p>Até sábado, ${nome.split(' ')[0].replace(/[<>&"]/g, '')}! Se for fazer a bioimpedância, chegue às 8h e confira o preparo acima.</p></div>`
-  } catch (err) {
-    $('#enviar').disabled = false; $('#enviar').textContent = 'Confirmar presença'
-    $('#msg').textContent = 'Não foi possível enviar agora. Verifique a conexão e tente de novo.'
-  }
+  const form = $('#caixa').innerHTML
+  if (document.activeElement) document.activeElement.blur()
+  $('#caixa').innerHTML = `<div class="done"><div class="ring"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+    <h3>Presença confirmada</h3><p>Até sábado, ${nome.split(' ')[0].replace(/[<>&"]/g, '')}! Se for fazer a bioimpedância, chegue às 8h e confira o preparo acima.</p></div>`
+  enviar(nome, curso).catch(() => enviar(nome, curso)).catch(() => {
+    /* sem internet: volta o formulário preenchido para tentar de novo */
+    $('#caixa').innerHTML = form
+    $('#nome').value = nome; $('#curso').value = curso
+    $('#msg').textContent = 'Não foi possível enviar agora. Verifique a conexão e toque em confirmar de novo.'
+    ligarForm()
+  })
+}
+function ligarForm() { $('#form').addEventListener('submit', aoEnviar) }
+ligarForm()
+
+/* botões da tela inicial: vão direto para a seção (sem rolagem lenta) */
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  const alvo = document.querySelector(a.getAttribute('href'))
+  if (!alvo) return
+  a.addEventListener('click', (e) => {
+    e.preventDefault()
+    alvo.querySelectorAll('.rise').forEach((el) => el.classList.add('on'))
+    window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 8, behavior: 'instant' })
+  })
 })
 
 /* entrada suave ao rolar */
