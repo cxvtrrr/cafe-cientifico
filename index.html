@@ -42,6 +42,8 @@ section { padding: 56px var(--pad) 8px; position: relative; }
 @keyframes zoom { to { transform: scale(1); } }
 .hero__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,39,74,.35) 0%, rgba(18,39,74,0) 14%, rgba(18,39,74,.12) 26%, rgba(18,39,74,.5) 44%, rgba(18,39,74,.82) 66%, #12274A 96%); }
 .hero__top { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 18px); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,241,233,.8); z-index: 2; }
+.hero__top .promo { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #fff; text-shadow: 0 1px 10px rgba(18,39,74,.6); }
+.hero__top { align-items: center; gap: 12px; }
 .hero > *:not(.hero__img):not(.hero__top) { position: relative; z-index: 2; }
 .hero .kick { color: rgba(244,241,233,.85); text-shadow: 0 1px 12px rgba(18,39,74,.8); }
 .hero h1, .hero .sub { text-shadow: 0 2px 22px rgba(18,39,74,.7); }
@@ -147,7 +149,7 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
   <!-- capa -->
   <header class="hero">
     <div class="hero__img"><img src="img/capa.jpg" alt="Atletas sentados na pista de atletismo depois do treino, conversando e bebendo de suas garrafas." /></div>
-    <div class="hero__top"><span>FICSAE</span><span>05 · 12</span></div>
+    <div class="hero__top"><span class="promo">Evento promovido por alunos da T1 de Nutrição</span></div>
     <p class="kick rise">Evento · FICSAE</p>
     <h1 class="rise">Café<br /><span class="serif">Científico</span></h1>
     <p class="tema rise">Nutrição e Exercício</p>
