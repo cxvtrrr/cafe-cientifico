@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#12274A" />
-<meta name="description" content="Café Científico | Nutrição Esportiva — sábado, 5 de dezembro, 8h, FICSAE Morato. Programação, preparo para a bioimpedância e confirmação de presença." />
-<title>Café Científico · Nutrição Esportiva</title>
+<meta name="description" content="Café Científico | Nutrição e Exercício — sábado, 5 de dezembro, 8h às 12h, FICSAE Morato. Programação, preparo para a bioimpedância e confirmação de presença." />
+<title>Café Científico · Nutrição e Exercício</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
@@ -43,6 +43,7 @@ section { padding: 56px var(--pad) 8px; position: relative; }
 .hero__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,39,74,.35) 0%, rgba(18,39,74,0) 14%, rgba(18,39,74,0) 30%, rgba(18,39,74,.35) 46%, rgba(18,39,74,.8) 68%, #12274A 96%); }
 .hero__top { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 18px); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,241,233,.8); z-index: 2; }
 .hero > *:not(.hero__img):not(.hero__top) { position: relative; z-index: 2; }
+.hero .kick { color: rgba(244,241,233,.85); text-shadow: 0 1px 12px rgba(18,39,74,.8); }
 .hero h1, .hero .sub { text-shadow: 0 2px 22px rgba(18,39,74,.55); }
 .hero h1 { font-size: clamp(50px, 15vw, 66px); line-height: .95; }
 .hero h1 .serif { color: #EDB65A; text-shadow: 0 2px 26px rgba(18,39,74,.6); }
@@ -52,10 +53,12 @@ section { padding: 56px var(--pad) 8px; position: relative; }
 .fact svg { flex: none; color: var(--coral); }
 .fact b { display: block; font-weight: 600; font-size: 15.5px; }
 .fact span { font-size: 14px; color: var(--fg2); }
-.fact .hr { display: block; margin-top: 4px; white-space: nowrap; }
+.fact > div { flex: 1; min-width: 0; }
+.fact .hr { display: block; margin-top: 4px; }
 .fact .hr i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); margin-right: 8px; vertical-align: 2px; }
 .fact .hr strong { color: var(--fg); font-weight: 600; }
-.fact a { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--glacier); text-decoration: none; border-bottom: 1px solid rgba(232,194,122,.4); padding-bottom: 2px; white-space: nowrap; }
+.fact { position: relative; }
+.fact a { position: absolute; right: 16px; top: 15px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--glacier); text-decoration: none; border-bottom: 1px solid rgba(232,194,122,.4); padding-bottom: 2px; white-space: nowrap; }
 .cta { margin-top: 14px; display: flex; gap: 10px; }
 .btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 16px; font: 600 15.5px 'Manrope', sans-serif; text-decoration: none; }
 .btn--warm { background: var(--coral); color: var(--midnight); flex: 1; }
@@ -107,7 +110,8 @@ section { padding: 56px var(--pad) 8px; position: relative; }
 .slot__tit { margin-top: 6px; font-size: 18px; font-weight: 400; line-height: 1.3; letter-spacing: -.015em; }
 .slot--pratica::before { background: var(--coral); border-color: var(--coral); }
 .slot--pratica .slot__card { background: linear-gradient(135deg, rgba(224,172,82,.22), rgba(30,58,100,.45)); }
-.slot--pausa .slot__card { background: rgba(184,100,47,.08); border-style: dashed; }
+.slot--pausa .slot__card { background: rgba(184,100,47,.14); border-style: dashed; border-color: rgba(184,100,47,.55); }
+.slot--pausa::before { background: var(--rust); border-color: var(--rust); }
 .slot--pausa .slot__tema { color: var(--amber); }
 .slot.agora::before { background: var(--coral); border-color: var(--coral); box-shadow: 0 0 0 6px rgba(224,172,82,.25); animation: pulso 1.8s infinite; }
 .slot.agora .slot__card { border-color: var(--coral); }
@@ -142,7 +146,7 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
   <header class="hero">
     <div class="hero__img"><img src="img/capa.jpg" alt="Atletas sentados na pista de atletismo depois do treino, conversando e bebendo de suas garrafas." /></div>
     <div class="hero__top"><span>FICSAE</span><span>05 · 12</span></div>
-    <p class="kick rise">Evento · Nutrição esportiva</p>
+    <p class="kick rise">Evento · Nutrição e Exercício</p>
     <h1 class="rise">Café<br /><span class="serif">Científico</span></h1>
     <p class="sub rise">Uma manhã sobre alimentação, saúde e desempenho no esporte.</p>
     <div class="facts">
@@ -153,7 +157,7 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
       </div>
       <div class="fact glass rise">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <div><b>FICSAE</b><span>Unidade Morato</span></div>
+        <div><b>FICSAE | Morato</b><span class="hr"><i></i><strong>Sala 6</strong> · palestras</span><span class="hr"><i></i><strong>Sala 7</strong> · coffee break</span><span class="hr"><i></i><strong>Lab. de Procedimentos</strong> · bioimpedância</span></div>
         <a href="https://www.google.com/maps/search/?api=1&query=FICSAE%20Morato" target="_blank" rel="noopener">Mapa</a>
       </div>
     </div>
@@ -168,7 +172,7 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
   <section id="bioimpedancia">
     <p class="kick rise">Experiência prática</p>
     <h2 class="rise">Venha fazer sua <span class="serif">bioimpedância</span></h2>
-    <p class="lead rise" style="margin-top:14px">A avaliação da composição corporal acontece no começo do evento, antes das apresentações.</p>
+    <p class="lead rise" style="margin-top:14px">A avaliação da composição corporal acontece no começo do evento, antes das apresentações, no <b style="color:var(--fg);font-weight:600">Laboratório de Procedimentos</b>.</p>
 
     <div class="bio__time glass rise">
       <div class="clock">
@@ -241,7 +245,7 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
 
   <footer>
     <span class="serif">Até sábado!</span>
-    Café Científico · Nutrição Esportiva<br />FICSAE · Morato
+    Café Científico · Nutrição e Exercício<br />FICSAE · Morato
   </footer>
 </main>
 
@@ -256,14 +260,16 @@ window.scrollTo(0, 0)
    Para incluir o coffee break, acrescente por exemplo:
    { ini: '10h00', fim: '10h15', tipo: 'pausa', tema: 'Coffee break', titulo: 'Pausa para o café' }, */
 const PROGRAMA = [
-  { ini: '08h00', fim: '09h00', tipo: 'pratica', tema: 'Experiência prática', titulo: 'Venha fazer sua bioimpedância!' },
-  { ini: '09h00', fim: '09h15', tema: 'Ultraprocessados', titulo: 'Vilões da alimentação ou questão de contexto?' },
-  { ini: '09h15', fim: '09h30', tema: 'Carboidratos', titulo: 'Carboidratos e exercício: quando, quanto e por quê?' },
-  { ini: '09h30', fim: '09h45', tema: 'Proteínas', titulo: 'Proteína em foco: quanto, quando e como consumir?' },
-  { ini: '09h45', fim: '10h00', tema: 'Pré e pós-treino', titulo: 'O que comer antes e depois do treino?' },
-  { ini: '10h00', fim: '10h15', tema: 'Hidratação', titulo: 'Hidratação e reidratação: quanto, quando e como repor líquidos?' },
-  { ini: '10h15', fim: '10h30', tema: 'Cafeína', titulo: 'Do cafezinho ao desempenho: como a cafeína pode ajudar no exercício?' },
-  { ini: '10h30', fim: '10h45', tema: 'RED-S', titulo: 'Seu corpo está recebendo energia suficiente para treinar?' },
+  { ini: '8h', fim: '9h', tipo: 'pratica', tema: 'Avaliação da composição corporal', titulo: 'Realização de bioimpedância (no Laboratório de Procedimentos)' },
+  { ini: '9h', fim: '9h20', tema: 'Ultraprocessados', titulo: 'Vilões da alimentação ou questão de contexto?' },
+  { ini: '9h20', fim: '9h40', tema: 'Carboidratos', titulo: 'Carboidratos e exercício: quando, quanto e por quê?' },
+  { ini: '9h40', fim: '10h', tema: 'Proteínas', titulo: 'Proteína em foco: quanto, quando e como consumir?' },
+  { ini: '10h', fim: '10h20', tema: 'Pré e pós-treino', titulo: 'Pré e pós-treino: o que comer antes e depois do treino?' },
+  { ini: '10h20', fim: '10h50', tipo: 'pausa', tema: 'Coffee break', titulo: 'Coffee break (Sala 7)' },
+  { ini: '10h50', fim: '11h10', tema: 'Hidratação', titulo: 'Hidratação e reidratação: quanto, quando e como repor líquidos?' },
+  { ini: '11h10', fim: '11h30', tema: 'Cafeína', titulo: 'Do cafezinho ao desempenho: como a cafeína pode ajudar no exercício?' },
+  { ini: '11h30', fim: '11h50', tema: 'RED-S', titulo: 'Seu corpo está recebendo energia suficiente para treinar?' },
+  { ini: '11h50', fim: '12h', tipo: 'fim', tema: 'Encerramento', titulo: 'Encerramento, considerações finais e agradecimentos' },
 ]
 
 /* Confirmação de presença: endereço do Formulário Google que recebe as respostas.
@@ -275,7 +281,7 @@ const $ = (s) => document.querySelector(s)
 const _ck = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#12274A" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
 
 /* programação, com destaque "agora" no dia do evento */
-const min = (h) => { const [a, b] = h.split('h').map(Number); return a * 60 + b }
+const min = (h) => { const [a, b] = h.split('h'); return Number(a) * 60 + Number(b || 0) }
 function programa() {
   const agora = new Date()
   const dia = agora.getFullYear() === 2026 && agora.getMonth() === 11 && agora.getDate() === 5
@@ -283,7 +289,7 @@ function programa() {
   $('#tl').innerHTML = PROGRAMA.map((s) => {
     const on = dia && m >= min(s.ini) && m < min(s.fim)
     return `<div class="slot rise ${s.tipo ? 'slot--' + s.tipo : ''} ${on ? 'agora' : ''}">
-      <div class="slot__time"><span>${s.ini} – ${s.fim}</span>${s.grupo ? `<em>${s.grupo}</em>` : ''}<span class="tag-agora">AGORA</span></div>
+      <div class="slot__time"><span>${s.ini}–${s.fim}</span>${s.grupo ? `<em>${s.grupo}</em>` : ''}<span class="tag-agora">AGORA</span></div>
       <div class="slot__card glass"><p class="slot__tema">${s.tema}</p><p class="slot__tit">${s.titulo}</p></div>
     </div>`
   }).join('')
@@ -294,9 +300,9 @@ function programa() {
 $('#agenda').addEventListener('click', (e) => {
   e.preventDefault()
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cafe Cientifico//PT', 'BEGIN:VEVENT', 'UID:cafe-cientifico-20261205@ficsae',
-    'DTSTAMP:20261201T120000Z', 'DTSTART;TZID=America/Sao_Paulo:20261205T080000', 'DTEND;TZID=America/Sao_Paulo:20261205T104500',
-    'SUMMARY:Café Científico | Nutrição Esportiva', 'LOCATION:FICSAE | Morato',
-    'DESCRIPTION:Bioimpedância das 8h às 9h (veja o preparo no site). Apresentações das 9h às 10h45.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+    'DTSTAMP:20261201T120000Z', 'DTSTART;TZID=America/Sao_Paulo:20261205T080000', 'DTEND;TZID=America/Sao_Paulo:20261205T120000',
+    'SUMMARY:Café Científico | Nutrição e Exercício', 'LOCATION:FICSAE | Morato (Sala 6)',
+    'DESCRIPTION:Bioimpedância das 8h às 9h no Laboratório de Procedimentos (veja o preparo no site). Palestras das 9h às 12h na Sala 6. Coffee break às 10h20 na Sala 7.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
   a.download = 'cafe-cientifico.ics'; a.click()
