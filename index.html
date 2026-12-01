@@ -75,21 +75,21 @@ section { padding: 56px var(--pad) 8px; position: relative; }
 .bio__note { position: relative; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--fg2); }
 .bio__note b { color: var(--fg); font-weight: 600; }
 
-.prep { margin-top: 26px; }
-.prep__head { display: flex; justify-content: space-between; align-items: baseline; }
-.prep__count { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--coral); }
-.bar { height: 3px; border-radius: 3px; background: var(--line); margin: 12px 0 6px; overflow: hidden; }
-.bar span { display: block; height: 100%; width: 0; background: var(--coral); transition: width .5s; }
-.item { display: flex; gap: 14px; width: 100%; text-align: left; padding: 15px 2px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--fg); cursor: pointer; font: inherit; }
-.item .box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid rgba(244,241,233,.35); display: grid; place-items: center; transition: all .25s; margin-top: 1px; }
-.item .box svg { opacity: 0; transform: scale(.5); transition: all .25s; }
-.item.ok .box { background: var(--coral); border-color: var(--coral); }
-.item.ok .box svg { opacity: 1; transform: none; }
-.item .t { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-.item .d { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--fg2); font-weight: 400; }
-.item.ok .t { color: var(--fg2); }
-.alert { margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: rgba(231,194,125,.1); border: 1px solid rgba(231,194,125,.3); font-size: 13.5px; line-height: 1.5; color: var(--fg2); }
-.alert b { color: var(--amber); font-weight: 600; }
+.prep { margin-top: 30px; }
+.etapas { margin-top: 22px; position: relative; }
+.etapa:not(:last-child)::before { content: ''; position: absolute; left: 25px; top: 52px; bottom: -14px; width: 2px; background: linear-gradient(var(--glacier), var(--coral)); opacity: .5; }
+.etapa { display: flex; gap: 14px; margin-bottom: 14px; position: relative; }
+.ico { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ocean); color: var(--bone); border: 1px solid rgba(161,197,202,.35); box-shadow: 0 0 0 6px var(--midnight); }
+.ico--warm { background: var(--coral); color: var(--midnight); border-color: var(--coral); }
+.etapa__c { flex: 1; padding: 14px 16px 12px; }
+.etapa__q { font-size: 22px; font-weight: 300; letter-spacing: -.03em; line-height: 1; margin-bottom: 10px; }
+.etapa__c--dia { border-color: rgba(217,154,130,.45); background: linear-gradient(135deg, rgba(217,154,130,.16), rgba(20,54,77,.45)); }
+.etapa ul { margin: 0; padding: 0; list-style: none; }
+.etapa li { position: relative; padding: 0 0 8px 16px; font-size: 14.5px; line-height: 1.45; color: var(--fg2); }
+.etapa li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+.etapa li b { color: var(--fg); font-weight: 600; }
+.obs { margin-top: 6px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(231,194,125,.4); font-size: 13.5px; line-height: 1.5; color: var(--fg2); }
+.obs b { color: var(--amber); }
 
 /* ---------- programação ---------- */
 .tl { margin-top: 26px; position: relative; padding-left: 22px; }
@@ -175,14 +175,32 @@ footer .serif { font-size: 22px; letter-spacing: 0; text-transform: none; color:
       <p class="bio__note">Chegue <b>no início do horário</b>: as avaliações acontecem só entre <b>8h e 9h</b>, por ordem de chegada.</p>
     </div>
 
-    <div class="prep rise">
-      <div class="prep__head">
-        <p class="kick" style="margin:0">Como se preparar</p>
-        <span class="prep__count" id="cont">0/8</span>
+    <div class="prep">
+      <p class="kick rise" style="margin-bottom:6px">Como se preparar</p>
+      <p class="lead rise">Pré-preparo é fundamental para que o resultado da BIA seja <b style="color:var(--fg);font-weight:600">reprodutível e acurado</b>.</p>
+      <div class="etapas">
+        <div class="etapa rise">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15.5h7M12.5 13l2.5 2.5-2.5 2.5"/></svg></div>
+          <div class="etapa__c glass"><p class="etapa__q">48h antes</p><ul><li>Não consumir bebida alcoólica</li></ul></div>
+        </div>
+        <div class="etapa rise">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.6 1.6M4.5 5.5l3-2.5M19.5 5.5l-3-2.5M7 20l-1.5 1.5M17 20l1.5 1.5"/></svg></div>
+          <div class="etapa__c glass"><p class="etapa__q">24h antes</p><ul>
+            <li>Evitar substâncias diuréticas como: café, chás, mate ou mesmo suplementos e medicamentos</li>
+            <li>Ingerir pelo menos <b>2 litros de água</b></li>
+            <li>Não praticar atividade física extenuante</li>
+            <li>Não fazer exercícios físicos, drenagem linfática ou utilizar sauna <b>12 horas antes</b> do exame</li></ul></div>
+        </div>
+        <div class="etapa rise">
+          <div class="ico ico--warm"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="8.5" r="2"/><path d="M9 17v-3.5a3 3 0 0 1 6 0V17"/></svg></div>
+          <div class="etapa__c glass etapa__c--dia"><p class="etapa__q">No dia</p><ul>
+            <li>Jejum de <b>4 horas</b></li>
+            <li>Urinar pelo menos <b>30 minutos antes</b> do teste</li>
+            <li>Não estar febril</li>
+            <li>Permanecer por <b>5 a 10 minutos em repouso</b> antes do exame</li></ul></div>
+        </div>
       </div>
-      <div class="bar"><span id="barra"></span></div>
-      <div id="lista"></div>
-      <div class="alert"><b>Atenção:</b> a bioimpedância não é indicada para gestantes nem para quem usa marca-passo ou outro dispositivo eletrônico implantado. Não suspenda nenhum medicamento sem orientação médica.</div>
+      <p class="obs rise"><b>Obs.:</b> Para mulheres, evitar proceder com o exame no período pré-menstrual e até 3 dias após o término do fluxo menstrual.</p>
     </div>
   </section>
 
@@ -240,43 +258,13 @@ const PROGRAMA = [
   { ini: '10h30', fim: '10h45', tema: 'RED-S', titulo: 'Seu corpo está recebendo energia suficiente para treinar?' },
 ]
 
-/* Preparo para a bioimpedância (orientações gerais; confirmar com a equipe responsável). */
-const PREPARO = [
-  ['Jejum de 4 horas', 'Não coma nas 4 horas antes da avaliação. Para quem chega às 8h, basta não tomar café da manhã antes.'],
-  ['Sem exercício intenso nas 12 horas anteriores', 'Evite treinar na noite de sexta e na manhã de sábado.'],
-  ['Sem bebida alcoólica nas 48 horas anteriores', 'Ou seja, a partir da quinta-feira à noite.'],
-  ['Sem café, chá preto, chimarrão, energético ou refrigerante de cola', 'Nas 12 horas anteriores à avaliação.'],
-  ['Hidrate-se normalmente na véspera', 'Beba água ao longo da sexta-feira, sem exageros. Evite grandes volumes logo antes da avaliação.'],
-  ['Vá ao banheiro antes', 'Urine cerca de 30 minutos antes da avaliação.'],
-  ['Retire objetos de metal', 'Brincos, relógio, anéis, piercings e outros acessórios.'],
-  ['Venha com roupa leve', 'E, se estiver menstruada, avise a equipe: isso pode influenciar o resultado.'],
-]
-
 /* Confirmação de presença: endereço do Formulário Google que recebe as respostas.
    Preencha ACAO com o link ".../formResponse" e os códigos entry.* de cada pergunta. */
-const FORM = { ACAO: '', NOME: '', CURSO: '' }
+const FORM = { ACAO: 'https://docs.google.com/forms/d/e/1FAIpQLSdNY1HAjWkChl0tkei79iOSxxpJMRTjbXIp3PDRh0TxOmYL8Q/formResponse', NOME: 'entry.1668720410', CURSO: 'entry.209172864' }
 /* ================================================================= */
 
 const $ = (s) => document.querySelector(s)
-const ck = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#081B2D" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
-
-/* preparo: marcar itens (guardado só neste celular) */
-let marc = []
-try { marc = JSON.parse(localStorage.getItem('cafe-preparo') || '[]') } catch (e) {}
-function lista() {
-  $('#lista').innerHTML = PREPARO.map(([t, d], k) =>
-    `<button type="button" class="item ${marc.includes(k) ? 'ok' : ''}" data-k="${k}"><span class="box">${ck}</span><span><span class="t">${t}</span><span class="d">${d}</span></span></button>`).join('')
-  $('#cont').textContent = `${marc.length}/${PREPARO.length}`
-  $('#barra').style.width = (marc.length / PREPARO.length * 100) + '%'
-}
-$('#lista').addEventListener('click', (e) => {
-  const b = e.target.closest('.item'); if (!b) return
-  const k = +b.dataset.k
-  marc = marc.includes(k) ? marc.filter((x) => x !== k) : [...marc, k]
-  try { localStorage.setItem('cafe-preparo', JSON.stringify(marc)) } catch (e) {}
-  lista()
-})
-lista()
+const _ck = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#081B2D" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
 
 /* programação, com destaque "agora" no dia do evento */
 const min = (h) => { const [a, b] = h.split('h').map(Number); return a * 60 + b }
